@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="AeroNest Mini is a fictional compact desktop air purifier presented in an academic HTML5 product page.">
+
+  <title>AeroNest Mini | Desktop Air Purifier</title>
+
+  <style>
+    /* =========================================
+       IU DLBCSWAD01 - Task 3
+       Static HTML5 Product Information Page
+       Product: AeroNest Mini (Fictional)
+       ========================================= */
+
+    :root {
+      --navy: #0B1F3A;
+      --blue: #2864C5;
+      --ice: #EAF2FC;
+      --white: #FFFFFF;
+      --text: #172B45;
+      --muted: #5F7189;
+      --border: #DCE5F0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #F5F8FC;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    /* Header and navigation */
+    .site-header {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .navigation {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: white;
+      text-decoration: none;
+    }
+
+    .navigation nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    .navigation nav a {
+      color: #DCE9FA;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: bold;
+    }
+
+    .navigation nav a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: 65px 20px 75px;
+      text-align: center;
+      background: linear-gradient(
+        120deg, #0B1F3A, #214C82
+      );
+    }
+
+    .hero-label {
+      text-transform: uppercase;
+      color: #BED9FC;
+      letter-spacing: 2px;
+      font-size: .75rem;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      margin: 10px 0 15px;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: #E2EDFC;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Main layout */
+    .container {
+      width: min(1100px, 92%);
+      margin: 35px auto 60px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 9px 25px rgba(11,31,58,.05);
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.55rem;
+      margin-top: 0;
+    }
+
+    h3 {
+      color: var(--navy);
+      font-size: 1.08rem;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    /* Product overview */
+    .overview-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .product-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--ice);
+      border-radius: 13px;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .product-tag {
+      display: inline-block;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: bold;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .notice {
+      background: var(--ice);
+      border-left: 4px solid var(--blue);
+      padding: 13px 16px;
+      border-radius: 6px;
+      font-size: .86rem;
+    }
+
+    /* Unordered lists */
+    .features {
+      padding-left: 24px;
+    }
+
+    .features li {
+      padding: 6px 0;
+    }
+
+    /* Pricing table */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-weight: bold;
+      color: var(--muted);
+      padding-bottom: 12px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 13px 15px;
+    }
+
+    thead {
+      background: var(--navy);
+      color: white;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #F0F5FC;
+    }
+
+    /* Fictional user reviews */
+    .reviews {
+      padding-left: 23px;
+    }
+
+    .reviews li {
+      margin-bottom: 18px;
+    }
+
+    blockquote {
+      margin: 0;
+    }
+
+    blockquote p {
+      margin-bottom: 4px;
+    }
+
+    cite {
+      font-size: .85rem;
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    /* Hyperlink styled as button */
+    .details-link {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .details-link:hover {
+      background: #174D9B;
+      color: white;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #D5E5F7;
+      text-align: center;
+      padding: 26px 15px;
+      font-size: .83rem;
+    }
+
+    .site-footer p {
+      margin: 5px 0;
+    }
+
+    /* Responsive presentation */
+    @media (max-width: 700px) {
+      .overview-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 21px;
+      }
+
+      .hero {
+        padding: 48px 20px 55px;
+      }
+
+      th, td {
+        padding: 10px;
+        font-size: .83rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Semantic header introduces the website -->
+  <header class="site-header" id="home">
+
+    <div class="navigation">
+
+      <a href="index.html" class="brand">
+        ✦ AeroNest Mini
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+    </div>
+
+    <div class="hero">
+      <span class="hero-label">
+        Compact Desktop Air Purifier
+      </span>
+
+      <!-- One primary h1 heading -->
+      <h1>AeroNest Mini</h1>
+
+      <p>
+        A compact air purifier concept designed
+        to complement modern personal workspaces.
+        Simple design meets everyday convenience.
+      </p>
+    </div>
+
+  </header>
+
+  <!-- Main contains the primary product content -->
+  <main class="container">
+
+    <!-- SECTION 1: Product overview -->
+    <section class="card"
+             id="overview"
+             aria-labelledby="overview-heading">
+
+      <div class="overview-layout">
+
+        <div>
+          <span class="product-tag">
+            Fictional Product Concept
+          </span>
+
+          <h2 id="overview-heading">
+            Product Overview
+          </h2>
+
+          <p>
+            AeroNest Mini is a fictional compact
+            desktop air purifier designed for home
+            offices, study areas, and personal
+            workspaces. Its cylindrical appearance
+            and minimalist design illustrate how
+            functional products can complement
+            modern interiors.
+          </p>
+
+          <h3>Designed for Everyday Spaces</h3>
+
+          <p>
+            The proposed design combines a compact
+            enclosure, adjustable fan settings,
+            replaceable filter cartridge, and
+            touch-sensitive controls. These features
+            demonstrate the product concept rather
+            than tested technical specifications.
+          </p>
+
+          <p class="notice">
+            <strong>Disclaimer:</strong>
+            AeroNest Mini is a fictional product
+            created for academic purposes.
+            Product specifications, availability,
+            reviews, and prices are illustrative.
+            Air-cleaning effectiveness has not
+            been tested or verified.
+          </p>
+
+          <!-- Hyperlink opens another HTML page -->
+          <a href="details.html" class="details-link">
+            Explore Product Details &rarr;
+          </a>
+
+        </div>
+
+        <!--
+          Self-contained SVG image:
+          No external image file or internet connection
+          is needed to display this illustration.
+        -->
+        <figure>
+
+          <img
+            class="product-image"
+            width="600"
+            height="450"
+            alt="Original illustration of the fictional AeroNest Mini white cylindrical desktop air purifier with top air outlet, blue indicator and lower ventilation grille."
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Crect width='600' height='450' rx='24' fill='%23eaf2fc'/%3E%3Ccircle cx='520' cy='85' r='100' fill='%23d2e5fb'/%3E%3Cellipse cx='300' cy='371' rx='135' ry='15' fill='%23b8cce0'/%3E%3Crect x='202' y='95' width='196' height='273' rx='55' fill='%23ffffff' stroke='%23afc0d2' stroke-width='3'/%3E%3Cellipse cx='300' cy='101' rx='93' ry='30' fill='%23dfe9f4' stroke='%23afc0d2' stroke-width='3'/%3E%3Cellipse cx='300' cy='99' rx='67' ry='19' fill='%230b1f3a'/%3E%3Ccircle cx='300' cy='191' r='9' fill='%232864c5'/%3E%3Crect x='225' y='245' width='150' height='95' rx='8' fill='%23d3e1ee'/%3E%3Cpath d='M242 265h116M242 282h116M242 299h116M242 316h116' stroke='%23788da2' stroke-width='5' stroke-linecap='round' stroke-dasharray='2 12'/%3E%3Ctext x='300' y='416' font-size='21' font-family='Arial' fill='%230b1f3a' text-anchor='middle'%3EAeroNest Mini%3C/text%3E%3C/svg%3E"
+          >
+
+          <figcaption>
+            Figure 1. Original illustration of
+            the fictional AeroNest Mini.
+          </figcaption>
+
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: Unordered feature list -->
+    <section class="card"
+             id="features"
+             aria-labelledby="features-heading">
+
+      <h2 id="features-heading">
+        Key Product Features
+      </h2>
+
+      <p>
+        The proposed AeroNest Mini concept includes
+        the following features:
+      </p>
+
+      <ul class="features">
+        <li>Compact cylindrical desktop design.</li>
+        <li>Replaceable filter cartridge concept.</li>
+        <li>Three adjustable fan-speed settings.</li>
+        <li>Touch-sensitive control interface.</li>
+        <li>LED operating-status indicator.</li>
+        <li>Removable ventilation grille.</li>
+        <li>Minimalist white exterior finish.</li>
+      </ul>
+
+    </section>
+
+    <!-- SECTION 3: Pricing and availability table -->
+    <section class="card"
+             id="pricing"
+             aria-labelledby="pricing-heading">
+
+      <h2 id="pricing-heading">
+        Pricing and Availability
+      </h2>
+
+      <p>
+        The following purchase options represent
+        fictional prices and demonstration
+        stock availability.
+      </p>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <caption>
+            Table 1. AeroNest Mini Pricing Options
+            (Fictional)
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Product Option</th>
+              <th scope="col">Price (USD)</th>
+              <th scope="col">Availability</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">
+                Standard Edition
+              </th>
+              <td>$49.99</td>
+              <td>In Stock (Demo)</td>
+            </tr>
+
+            <tr>
+              <th scope="row">
+                Plus Edition
+              </th>
+              <td>$64.99</td>
+              <td>In Stock (Demo)</td>
+            </tr>
+
+            <tr>
+              <th scope="row">
+                Desktop Bundle
+              </th>
+              <td>$89.99</td>
+              <td>Limited Stock (Demo)</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: Unordered fictional reviews -->
+    <section class="card"
+             id="reviews"
+             aria-labelledby="reviews-heading">
+
+      <h2 id="reviews-heading">
+        Customer Reviews
+      </h2>
+
+      <p>
+        These reviews are fictional examples
+        included to demonstrate the use of
+        unordered lists in HTML.
+      </p>
+
+      <ul class="reviews">
+
+        <li>
+          <blockquote>
+            <p>
+              "The compact appearance would look
+              excellent on my home-office desk."
+            </p>
+            <cite>
+              — Alex M. (Fictional Reviewer)
+            </cite>
+          </blockquote>
+        </li>
+
+        <li>
+          <blockquote>
+            <p>
+              "I like the simple control concept
+              and the clean, modern design."
+            </p>
+            <cite>
+              — Sara K. (Fictional Reviewer)
+            </cite>
+          </blockquote>
+        </li>
+
+        <li>
+          <blockquote>
+            <p>
+              "The replaceable filter idea and
+              compact dimensions make this an
+              interesting product concept."
+            </p>
+            <cite>
+              — Daniel R. (Fictional Reviewer)
+            </cite>
+          </blockquote>
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- SECTION 5: Additional product information -->
+    <section class="card"
+             aria-labelledby="additional-heading">
+
+      <h2 id="additional-heading">
+        Additional Product Information
+      </h2>
+
+      <p>
+        Learn more about the proposed technical
+        specifications, design considerations,
+        and conceptual care instructions on
+        the secondary product information page.
+      </p>
+
+      <a href="details.html" class="details-link">
+        View Complete Product Information &rarr;
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- Semantic footer -->
+  <footer class="site-footer">
+
+    <p>
+      &copy; 2026 AeroNest Mini.
+      Fictional product demonstration.
+    </p>
+
+    <p>
+      IU Internationale Hochschule |
+      DLBCSWAD01 – Web Application Development
+    </p>
+
+  </footer>
+
+  <!--
+    ACADEMIC IMPLEMENTATION NOTES
+
+    HTML defines structure and semantic meaning.
+    CSS controls layout, colours, spacing, and typography.
+
+    This page is static: its content and availability
+    do not automatically change in response to data.
+
+    A future dynamic version could use JavaScript
+    and an API to retrieve prices or inventory
+    and update the relevant page elements.
+
+    No such API is implemented in this static version.
+  -->
+
+</body>
+</html>
